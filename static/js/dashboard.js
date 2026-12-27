@@ -313,6 +313,14 @@ async function loadAnalytics() {
 
 // Запуск после загрузки страницы
 document.addEventListener("DOMContentLoaded", async () => {
+    const contact = document.getElementById("contact");
+    document.querySelectorAll('[aria-controls="contact"]').forEach(button => {
+        button.addEventListener("click", () => contact.showModal());
+    });
+    contact.addEventListener("click", event => {
+        if (event.target === contact) contact.close();
+    });
+
     document.querySelectorAll(".chart-tab").forEach(button => {
         button.addEventListener("click", () => {
             showChart(button.dataset.chart);

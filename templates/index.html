@@ -24,7 +24,7 @@
     <nav>
         <a href="#home">Главная</a>
         <a href="#analytics">Аналитика</a>
-        <a href="#partners">Сотрудничество</a>
+        <button type="button" aria-haspopup="dialog" aria-controls="contact">Сотрудничество</button>
     </nav>
 
     <a class="nav-button"
@@ -55,9 +55,9 @@
                 Исследовать статистику
             </a>
 
-            <a class="outline-button" href="#partners">
+            <button class="outline-button" type="button" aria-haspopup="dialog" aria-controls="contact">
                 Сотрудничество
-            </a>
+            </button>
         </div>
     </section>
 
@@ -202,6 +202,15 @@
         </a>
     </section>
 </main>
+
+<dialog id="contact" aria-labelledby="contact-title">
+    <form method="dialog">
+        <button class="contact-close" aria-label="Закрыть">×</button>
+        <h2 id="contact-title">Сотрудничество</h2>
+        <a class="contact-email" href="mailto:proffessornsk@gmail.com">proffessornsk@gmail.com</a>
+        <button class="gold-button">Закрыть</button>
+    </form>
+</dialog>
 
 <footer>
     <div class="footer-symbol">✦</div>
