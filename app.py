@@ -9,6 +9,7 @@ from flask import Flask, jsonify, render_template
 from google.auth.exceptions import GoogleAuthError
 
 from analytics import TOKEN_FILE
+from audience import get_audience
 from export_analytics import CACHE_FILE, OUTPUT_FILE, fetch_analytics, save_report, summarize
 
 load_dotenv()
@@ -142,6 +143,15 @@ def api_analytics():
     if not report:
         return jsonify(error="Аналитика временно недоступна"), 503
     return jsonify(report)
+
+
+@app.route("/api/audience")
+def api_audience():
+    report = get_analytics()
+    audience = get_audience(report) if report else None
+    if not audience:
+        return jsonify(error="Аудитория временно недоступна"), 503
+    return jsonify(audience)
 
 
 if __name__ == "__main__":

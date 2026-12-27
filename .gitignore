@@ -5,3 +5,4 @@ client_secret.json
 __pycache__/
 .idea
 data/analytics-cache.json
+data/audience-cache.json

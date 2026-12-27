@@ -181,6 +181,32 @@
 
     </section>
 
+    <section class="dashboard audience" aria-labelledby="audience-title">
+        <div class="panel-header">
+            <div>
+                <div class="eyebrow">✦ АУДИТОРИЯ КАНАЛА ✦</div>
+                <h2 id="audience-title">Кто смотрит канал</h2>
+            </div>
+            <div class="period-filters" role="group" aria-label="Период статистики аудитории">
+                <button class="period active" data-period="30" type="button" aria-pressed="true">Последние 30 дней</button>
+                <button class="period" data-period="year" type="button" aria-pressed="false">Последний год</button>
+            </div>
+        </div>
+        <p id="audience-status" role="status">Загрузка данных об аудитории…</p>
+        <div class="audience-grid">
+            {% for key, title in [('ageGroup', 'Возраст'), ('gender', 'Пол'), ('country', 'Страны')] %}
+            <article class="chart-panel" id="audience-{{ key }}">
+                <h3>{{ title }}</h3>
+                <div class="ring" aria-hidden="true" hidden></div>
+                <ul></ul>
+            </article>
+            {% endfor %}
+        </div>
+        <p>Возраст и пол указаны для зрителей, вошедших в аккаунт YouTube.
+            По странам показана доля просмотров. В категорию «Не указано» входят просмотры,
+            для которых YouTube не раскрыл страну.</p>
+    </section>
+
     <section class="partners" id="partners">
         <div class="eyebrow">
             ✦ ПАРТНЁРСТВО ✦

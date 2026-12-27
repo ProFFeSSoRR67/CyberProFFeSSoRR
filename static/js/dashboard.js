@@ -330,17 +330,94 @@ document.addEventListener("DOMContentLoaded", async () => {
         button.addEventListener("click", () => {
             currentPeriod = button.dataset.period;
             document.querySelectorAll("[data-period]").forEach(filter => {
-                const active = filter === button;
+                const active = filter.dataset.period === currentPeriod;
                 filter.classList.toggle("active", active);
                 filter.setAttribute("aria-pressed", String(active));
             });
             showChart(currentChart);
+            renderAudience();
         });
     });
 
     async function refresh() {
-        await Promise.all([loadStats(), loadAnalytics()]);
+        await Promise.all([loadStats(), loadAnalytics(), loadAudience()]);
         setTimeout(refresh, 10 * 60 * 1000);
     }
     refresh();
 });
+
+let audienceData = null;
+const audienceColors = ["#f4cf85", "#53d7ca", "#9d9bff", "#fa9888", "#68b6ff", "#e49dcc", "#7991ac"];
+
+function audienceLabel(group, key) {
+    if (group === "ageGroup") {
+        return key === "age65-" ? "65+" : key.replace("age", "").replace("-", "–");
+    }
+    if (group === "gender") {
+        return { male: "Мужчины", female: "Женщины", user_specified: "Другой" }[key] || "Не указано";
+    }
+    if (key === "other") return "Другие страны";
+    if (key === "unknown") return "Не указано";
+    return new Intl.DisplayNames("ru", {type: "region"}).of(key);
+}
+
+function renderAudience() {
+    if (!audienceData) return;
+    const end = audienceData.end;
+    const formatDate = date => date.split("-").reverse().join(".");
+    document.getElementById("audience-status").textContent =
+        formatDate(periodStart(end, currentPeriod)) + " — " + formatDate(end);
+
+    for (const group of ["ageGroup", "gender", "country"]) {
+        const card = document.getElementById("audience-" + group);
+        const ring = card.querySelector(".ring");
+        const list = card.querySelector("ul");
+        list.replaceChildren();
+        const entries = Object.entries(audienceData[currentPeriod][group]);
+        if (group === "ageGroup") entries.sort(([a], [b]) => a.localeCompare(b));
+        const total = entries.reduce((sum, [, value]) => sum + value, 0);
+        ring.hidden = !total;
+        if (!total) {
+            const empty = document.createElement("li");
+            empty.textContent = "Недостаточно данных";
+            list.append(empty);
+            continue;
+        }
+        let offset = 0;
+        const stops = [];
+        for (const [i, [key, value]] of entries.entries()) {
+            const color = key === "unknown" ? "#7991ac" : audienceColors[i % audienceColors.length];
+            const next = offset + 100 * value / total;
+            stops.push(color + " " + offset + "% " + next + "%");
+            offset = next;
+            const row = document.createElement("li");
+            row.style.setProperty("--swatch", color);
+            const label = document.createElement("span");
+            label.textContent = audienceLabel(group, key);
+            const share = document.createElement("strong");
+            share.textContent = formatNumber(value) + " %";
+            row.append(label, share);
+            list.append(row);
+        }
+        ring.style.background = "conic-gradient(" + stops.join(",") + ")";
+        const largest = entries.reduce((a, b) => a[1] >= b[1] ? a : b);
+        const center = document.createElement("div");
+        const caption = document.createElement("small");
+        caption.textContent = audienceLabel(group, largest[0]);
+        center.append(formatNumber(largest[1]) + " %", caption);
+        ring.replaceChildren(center);
+    }
+}
+
+async function loadAudience() {
+    try {
+        const response = await fetch("/api/audience", {cache: "no-store"});
+        if (!response.ok) throw new Error("Audience unavailable");
+        audienceData = await response.json();
+        renderAudience();
+    } catch {
+        document.getElementById("audience-status").textContent = audienceData
+            ? "Сохранённые данные по " + audienceData.end
+            : "Данные об аудитории временно недоступны";
+    }
+}

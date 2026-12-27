@@ -49,3 +49,23 @@ class DashboardTests(unittest.TestCase):
         self.assertEqual(report()["last_data_date"], "2026-11-02")
         self.assertFalse(report()["stale"])
         self.assertEqual(save.call_count, 2)
+
+
+class AudienceTests(unittest.TestCase):
+    def test_country_percentages_include_unreported_views(self):
+        from audience import country_shares
+        rows = [("RU", 40), ("DE", 12), ("US", 10), ("FR", 8), ("NL", 6),
+                ("GB", 4), ("ZZ", 3)]
+        shares = country_shares(rows, 100)
+        self.assertEqual(shares["RU"], 40)
+        self.assertEqual(shares["unknown"], 20)
+        self.assertEqual(shares["other"], 4)
+        self.assertEqual(sum(shares.values()), 100)
+        self.assertEqual(country_shares([], 0), {})
+
+    @patch("app.get_analytics", return_value={"last_data_date": "2026-12-24"})
+    def test_audience_periods(self, analytics):
+        report = app.app.test_client().get("/api/audience").get_json()
+        for period in ("30", "year"):
+            for group in ("gender", "ageGroup", "country"):
+                self.assertAlmostEqual(sum(report[period][group].values()), 100, delta=0.5)
