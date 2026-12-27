@@ -1,12 +1,17 @@
-
 import json
-from pathlib import Path
 import os
 import time
+from threading import Lock
 
 import requests
-from flask import Flask, render_template, jsonify
+from dotenv import load_dotenv
+from flask import Flask, jsonify, render_template
+from google.auth.exceptions import GoogleAuthError
 
+from analytics import TOKEN_FILE
+from export_analytics import CACHE_FILE, OUTPUT_FILE, fetch_analytics, save_report, summarize
+
+load_dotenv()
 app = Flask(__name__)
 
 CHANNEL_ID = "UCP60ZnjF8PQDYMjMgOU3x7g"
@@ -73,40 +78,71 @@ def api_stats():
     try:
         return jsonify(get_youtube_stats())
     except (requests.RequestException, RuntimeError, ValueError):
-        app.logger.exception("Ошибка получения статистики")
+        app.logger.warning("Ошибка получения статистики")
         return jsonify({
             "error": "Статистика временно недоступна"
         }), 503
 
+_report_lock = Lock()
+_report = None
+_retry_after = 0
+_token_version = object()
+
+
+def read_report():
+    reports = []
+    for path in (CACHE_FILE, OUTPUT_FILE):
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            reports.append({
+                **summarize(data["daily"]),
+                "updated_at": float(data.get("updated_at", 0)),
+            })
+        except (OSError, ValueError, TypeError, KeyError, IndexError):
+            continue
+    return max(reports, key=lambda r: (r["last_data_date"], r["updated_at"]), default=None)
+
+
+def get_analytics():
+    global _report, _retry_after, _token_version
+    with _report_lock:
+        now = time.time()
+        version = TOKEN_FILE.stat().st_mtime_ns if TOKEN_FILE.exists() else None
+        if version != _token_version:
+            _token_version = version
+            _retry_after = 0
+            _report = read_report()
+
+        if _report and 0 <= now - _report["updated_at"] < 3600:
+            return {**_report, "stale": False}
+
+        if now >= _retry_after:
+            try:
+                result = fetch_analytics()
+                if _report and result["last_data_date"] < _report["last_data_date"]:
+                    raise ValueError("Неполный отчёт")
+            except (GoogleAuthError, requests.RequestException, RuntimeError,
+                    OSError, ValueError, TypeError, KeyError) as error:
+                app.logger.warning("Ошибка YouTube Analytics (%s)", type(error).__name__)
+                _retry_after = now + 600
+            else:
+                _report = {**result, "updated_at": now}
+                try:
+                    save_report(result, CACHE_FILE)
+                except OSError:
+                    app.logger.warning("Не удалось сохранить отчёт на диск")
+                return {**_report, "stale": False}
+
+        return {**_report, "stale": True} if _report else None
+
+
 @app.route("/api/analytics")
 def api_analytics():
-    file_path = (
-        Path(__file__).resolve().parent
-        / "data"
-        / "analytics.json"
-    )
+    report = get_analytics()
+    if not report:
+        return jsonify(error="Аналитика временно недоступна"), 503
+    return jsonify(report)
 
-    if not file_path.exists():
-        return jsonify({
-            "error": "Отчёт пока не создан"
-        }), 404
-
-    try:
-        with file_path.open(
-            "r",
-            encoding="utf-8"
-        ) as file:
-            data = json.load(file)
-
-        return jsonify(data)
-
-    except (OSError, ValueError):
-        app.logger.exception(
-            "Ошибка чтения отчёта Analytics"
-        )
-        return jsonify({
-            "error": "Не удалось загрузить аналитику"
-        }), 500
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run()

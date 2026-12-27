@@ -1,5 +1,7 @@
 
 import os
+import json
+from pathlib import Path
 from datetime import date, timedelta
 
 from google.oauth2.credentials import Credentials
@@ -13,8 +15,9 @@ from googleapiclient.errors import HttpError
 # НАСТРОЙКИ
 # ------------------------------------------
 
-CLIENT_SECRET_FILE = "client_secret.json"
-TOKEN_FILE = "token.json"
+BASE_DIR = Path(__file__).resolve().parent
+CLIENT_SECRET_FILE = BASE_DIR / "client_secret.json"
+TOKEN_FILE = BASE_DIR / "token.json"
 
 SCOPES = [
     "https://www.googleapis.com/auth/yt-analytics.readonly",
@@ -31,16 +34,26 @@ START_DATE = END_DATE - timedelta(days=27)
 # GOOGLE OAUTH
 # ------------------------------------------
 
-def get_credentials():
+def get_credentials(*, interactive=True):
     credentials = None
 
-    if os.path.exists(TOKEN_FILE):
+    if not interactive and os.getenv("YOUTUBE_TOKEN_JSON"):
+        credentials = Credentials.from_authorized_user_info(
+            json.loads(os.environ["YOUTUBE_TOKEN_JSON"]), SCOPES
+        )
+    elif os.path.exists(TOKEN_FILE):
         try:
             credentials = Credentials.from_authorized_user_file(
                 TOKEN_FILE, SCOPES
             )
         except (ValueError, OSError):
             credentials = None
+
+    if not interactive:
+        if not credentials:
+            raise RuntimeError("Требуется авторизация YouTube Analytics")
+        # Клиент Google автоматически обновит access token при запросе.
+        return credentials
 
     if credentials and credentials.expired and credentials.refresh_token:
         try:

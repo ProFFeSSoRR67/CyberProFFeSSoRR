@@ -1,104 +1,91 @@
-
 import json
+import time
 from datetime import date, timedelta
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 
-from googleapiclient.discovery import build
+from google.auth.transport.requests import AuthorizedSession
 from analytics import get_credentials
 
-OUTPUT_FILE = Path("data/analytics.json")
+OUTPUT_FILE = Path(__file__).resolve().parent / "data" / "analytics.json"
+CACHE_FILE = OUTPUT_FILE.with_name("analytics-cache.json")
 
 
-def export_analytics():
-    credentials = get_credentials()
-
-    api = build(
-        "youtubeAnalytics",
-        "v2",
-        credentials=credentials
-    )
-
-    end_date = date.today() - timedelta(days=1)
-    # Последние 12 месяцев, включая последний завершённый день.
+def year_start(end):
     try:
-        previous_year = end_date.replace(year=end_date.year - 1)
-    except ValueError:
-        previous_year = end_date.replace(year=end_date.year - 1, day=28)
-    start_date = previous_year + timedelta(days=1)
-    recent_start = end_date - timedelta(days=27)
+        previous = end.replace(year=end.year - 1)
+    except ValueError:  # 29 февраля
+        previous = end.replace(year=end.year - 1, day=28)
+    return previous + timedelta(days=1)
 
-    report = api.reports().query(
-        ids="channel==MINE",
-        startDate=start_date.isoformat(),
-        endDate=end_date.isoformat(),
-        metrics=(
-            "views,estimatedMinutesWatched,"
-            "subscribersGained,subscribersLost"
-        ),
-        dimensions="day",
-        sort="day"
-    ).execute()
+
+def summarize(daily):
+    if not daily:
+        raise ValueError("YouTube не вернул данные")
+    end = date.fromisoformat(daily[-1]["date"])
+    start = year_start(end).isoformat()
+    recent_start = (end - timedelta(days=29)).isoformat()
+    daily = [item for item in daily if item["date"] >= start]
+    recent = [item for item in daily if item["date"] >= recent_start]
+    return {
+        "period_start": daily[0]["date"],
+        "period_end": end.isoformat(),
+        "last_data_date": end.isoformat(),
+        "views_30": sum(item["views"] for item in recent),
+        "watch_hours_30": round(sum(item["minutes"] for item in recent) / 60, 1),
+        "subscribers_gained_30": sum(item["subscribers_gained"] for item in recent),
+        "subscribers_lost_30": sum(item["subscribers_lost"] for item in recent),
+        "subscribers_net_30": sum(item["subscribers_net"] for item in recent),
+        "daily": daily,
+    }
+
+
+def fetch_analytics(*, interactive=False):
+    credentials = get_credentials(interactive=interactive)
+    end = date.today() - timedelta(days=1)
+    # Запас на задержку публикации последних дней в YouTube Analytics.
+    start = year_start(end) - timedelta(days=14)
+    with AuthorizedSession(credentials, refresh_timeout=10) as session:
+        response = session.get(
+            "https://youtubeanalytics.googleapis.com/v2/reports",
+            params={
+                "ids": "channel==MINE",
+                "startDate": start.isoformat(),
+                "endDate": end.isoformat(),
+                "metrics": "views,estimatedMinutesWatched,subscribersGained,subscribersLost",
+                "dimensions": "day",
+                "sort": "day",
+            },
+            timeout=15,
+        )
+        response.raise_for_status()
+        rows = response.json().get("rows", [])
 
     daily = []
-
-    for row in report.get("rows", []):
-        day, views, minutes, gained, lost = row
-
-        gained = int(gained)
-        lost = int(lost)
-
+    for day, views, minutes, gained, lost in rows:
         daily.append({
             "date": day,
             "views": int(views),
             "minutes": float(minutes),
-            "subscribers_gained": gained,
-            "subscribers_lost": lost,
-            "subscribers_net": gained - lost
+            "subscribers_gained": int(gained),
+            "subscribers_lost": int(lost),
+            "subscribers_net": int(gained) - int(lost),
         })
+    return summarize(daily)
 
-    recent = [day for day in daily if day["date"] >= recent_start.isoformat()]
-    result = {
-        "period_start": start_date.isoformat(),
-        "period_end": end_date.isoformat(),
-        "last_data_date": (
-            daily[-1]["date"] if daily else None
-        ),
-        "views_28": sum(
-            day["views"] for day in recent
-        ),
-        "watch_hours_28": round(
-            sum(day["minutes"] for day in recent) / 60, 1
-        ),
-        "subscribers_gained_28": sum(
-            day["subscribers_gained"] for day in recent
-        ),
-        "subscribers_lost_28": sum(
-            day["subscribers_lost"] for day in recent
-        ),
-        "subscribers_net_28": sum(
-            day["subscribers_net"] for day in recent
-        ),
-        "daily": daily
-    }
 
-    OUTPUT_FILE.parent.mkdir(
-        parents=True,
-        exist_ok=True
-    )
+def save_report(result, path):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with NamedTemporaryFile(dir=path.parent, delete=False, mode="w", encoding="utf-8") as file:
+        json.dump({**result, "updated_at": time.time()}, file, ensure_ascii=False, indent=2)
+    Path(file.name).replace(path)
 
-    OUTPUT_FILE.write_text(
-        json.dumps(
-            result,
-            ensure_ascii=False,
-            indent=2
-        ),
-        encoding="utf-8"
-    )
 
-    print("Экспорт завершён!")
-    print("Просмотры:", result["views_28"])
-    print("Прирост подписчиков:", result["subscribers_net_28"])
-    print("Файл:", OUTPUT_FILE)
+def export_analytics():
+    result = fetch_analytics(interactive=True)
+    save_report(result, OUTPUT_FILE)
+    print("Последний день:", result["last_data_date"])
+    print("Просмотры за 30 дней:", result["views_30"])
 
 
 if __name__ == "__main__":

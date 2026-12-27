@@ -2,3 +2,5 @@ Flask
 gunicorn
 requests
 python-dotenv
+google-api-python-client
+google-auth-oauthlib

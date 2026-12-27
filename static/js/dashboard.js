@@ -3,7 +3,7 @@ let analyticsChart = null;
 let analyticsData = null;
 let currentSubscribers = null;
 let currentChart = "views";
-let currentPeriod = "28";
+let currentPeriod = "30";
 
 function periodStart(endDate, period) {
     const end = new Date(endDate + "T00:00:00Z");
@@ -13,7 +13,7 @@ function periodStart(endDate, period) {
         if (end.getUTCMonth() !== month) end.setUTCDate(0);
         end.setUTCDate(end.getUTCDate() + 1);
     } else {
-        end.setUTCDate(end.getUTCDate() - 27);
+        end.setUTCDate(end.getUTCDate() - 29);
     }
     return end.toISOString().slice(0, 10);
 }
@@ -30,7 +30,7 @@ function formatNumber(value) {
 // Публичная статистика YouTube
 async function loadStats() {
     try {
-        const response = await fetch("/api/stats");
+        const response = await fetch("/api/stats", { cache: "no-store" });
 
         if (!response.ok) {
             throw new Error("Ошибка загрузки статистики");
@@ -272,12 +272,12 @@ function showChart(type) {
 }
 
 
-// Аналитика за 28 дней
+// Аналитика за 30 дней
 async function loadAnalytics() {
     const message = document.getElementById("chart-message");
 
     try {
-        const response = await fetch("/api/analytics");
+        const response = await fetch("/api/analytics", { cache: "no-store" });
 
         if (!response.ok) {
             throw new Error("Аналитика недоступна");
@@ -285,11 +285,11 @@ async function loadAnalytics() {
 
         const data = await response.json();
 
-        document.getElementById("views-28").textContent =
-            formatNumber(data.views_28);
+        document.getElementById("views-30").textContent =
+            formatNumber(data.views_30);
 
         document.getElementById("watch-time").textContent =
-            formatNumber(data.watch_hours_28) + " ч";
+            formatNumber(data.watch_hours_30) + " ч";
 
         if (!Array.isArray(data.daily) || !data.daily.length) {
             message.textContent = "Нет данных за этот период";
@@ -298,24 +298,10 @@ async function loadAnalytics() {
 
         analyticsData = data;
 
-        showChart("views");
-
-        document.querySelectorAll(".chart-tab").forEach(button => {
-            button.addEventListener("click", () => {
-                showChart(button.dataset.chart);
-            });
-        });
-        document.querySelectorAll("[data-period]").forEach(button => {
-            button.addEventListener("click", () => {
-                currentPeriod = button.dataset.period;
-                document.querySelectorAll("[data-period]").forEach(filter => {
-                    const active = filter === button;
-                    filter.classList.toggle("active", active);
-                    filter.setAttribute("aria-pressed", String(active));
-                });
-                showChart(currentChart);
-            });
-        });
+        document.getElementById("analytics-status").textContent = data.stale
+            ? "Не удалось обновить отчёт. Сохранённые данные по " + data.last_data_date
+            : "Данные YouTube Analytics по " + data.last_data_date;
+        showChart(currentChart);
 
     } catch (error) {
         console.error("Ошибка аналитики:", error);
@@ -327,8 +313,26 @@ async function loadAnalytics() {
 
 // Запуск после загрузки страницы
 document.addEventListener("DOMContentLoaded", async () => {
-    await Promise.all([
-        loadStats(),
-        loadAnalytics()
-    ]);
+    document.querySelectorAll(".chart-tab").forEach(button => {
+        button.addEventListener("click", () => {
+            showChart(button.dataset.chart);
+        });
+    });
+    document.querySelectorAll("[data-period]").forEach(button => {
+        button.addEventListener("click", () => {
+            currentPeriod = button.dataset.period;
+            document.querySelectorAll("[data-period]").forEach(filter => {
+                const active = filter === button;
+                filter.classList.toggle("active", active);
+                filter.setAttribute("aria-pressed", String(active));
+            });
+            showChart(currentChart);
+        });
+    });
+
+    async function refresh() {
+        await Promise.all([loadStats(), loadAnalytics()]);
+        setTimeout(refresh, 10 * 60 * 1000);
+    }
+    refresh();
 });

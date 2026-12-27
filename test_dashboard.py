@@ -1,0 +1,51 @@
+import unittest
+from datetime import date, timedelta
+from unittest.mock import patch
+
+from google.auth.exceptions import RefreshError
+
+import app
+from export_analytics import summarize
+
+
+class DashboardTests(unittest.TestCase):
+    def test_periods_end_on_last_reported_day(self):
+        end = date(2024, 2, 29)
+        report = summarize([
+            dict(date=(end - timedelta(days=i)).isoformat(), views=1, minutes=30,
+                 subscribers_gained=3, subscribers_lost=1, subscribers_net=2)
+            for i in range(380, -1, -1)
+        ])
+        self.assertEqual(report["period_start"], "2023-03-01")
+        self.assertEqual(len(report["daily"]), 366)
+        self.assertEqual(report["views_30"], 30)
+        self.assertEqual(report["watch_hours_30"], 15)
+        self.assertEqual(report["subscribers_net_30"], 60)
+
+    @patch.multiple(app, _report=None, _token_version=object(), _retry_after=0)
+    @patch("app.save_report")
+    @patch("app.fetch_analytics")
+    @patch("app.read_report", return_value=None)
+    @patch("app.time")
+    def test_refresh_failure_and_recovery(self, clock, read, fetch, save):
+        clock.time.return_value = 10000
+        fetch.side_effect = [
+            {"last_data_date": "2026-11-01"},
+            RefreshError("invalid_grant"),
+            {"last_data_date": "2026-11-02"},
+        ]
+        client = app.app.test_client()
+        def report():
+            return client.get("/api/analytics").get_json()
+
+        self.assertFalse(report()["stale"])
+        clock.time.return_value += 3599
+        self.assertFalse(report()["stale"])
+        clock.time.return_value += 1
+        self.assertTrue(report()["stale"])
+        self.assertEqual(report()["last_data_date"], "2026-11-01")
+        self.assertEqual(fetch.call_count, 2)
+        clock.time.return_value += 600
+        self.assertEqual(report()["last_data_date"], "2026-11-02")
+        self.assertFalse(report()["stale"])
+        self.assertEqual(save.call_count, 2)
