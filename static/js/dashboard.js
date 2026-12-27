@@ -320,6 +320,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     contact.addEventListener("click", event => {
         if (event.target === contact) contact.close();
     });
+    if (document.getElementById("twitch-dashboard")) return;
 
     document.querySelectorAll(".chart-tab").forEach(button => {
         button.addEventListener("click", () => {
@@ -370,43 +371,47 @@ function renderAudience() {
 
     for (const group of ["ageGroup", "gender", "country"]) {
         const card = document.getElementById("audience-" + group);
-        const ring = card.querySelector(".ring");
-        const list = card.querySelector("ul");
-        list.replaceChildren();
         const entries = Object.entries(audienceData[currentPeriod][group]);
         if (group === "ageGroup") entries.sort(([a], [b]) => a.localeCompare(b));
-        const total = entries.reduce((sum, [, value]) => sum + value, 0);
-        ring.hidden = !total;
-        if (!total) {
-            const empty = document.createElement("li");
-            empty.textContent = "Недостаточно данных";
-            list.append(empty);
-            continue;
-        }
-        let offset = 0;
-        const stops = [];
-        for (const [i, [key, value]] of entries.entries()) {
-            const color = key === "unknown" ? "#7991ac" : audienceColors[i % audienceColors.length];
-            const next = offset + 100 * value / total;
-            stops.push(color + " " + offset + "% " + next + "%");
-            offset = next;
-            const row = document.createElement("li");
-            row.style.setProperty("--swatch", color);
-            const label = document.createElement("span");
-            label.textContent = audienceLabel(group, key);
-            const share = document.createElement("strong");
-            share.textContent = formatNumber(value) + " %";
-            row.append(label, share);
-            list.append(row);
-        }
-        ring.style.background = "conic-gradient(" + stops.join(",") + ")";
-        const largest = entries.reduce((a, b) => a[1] >= b[1] ? a : b);
-        const center = document.createElement("div");
-        const caption = document.createElement("small");
-        caption.textContent = audienceLabel(group, largest[0]);
-        center.append(formatNumber(largest[1]) + " %", caption);
-        ring.replaceChildren(center);
+        renderRing(card, entries.map(([key, value]) => [audienceLabel(group, key), value]));
     }
+}
+
+function renderRing(card, entries) {
+    const ring = card.querySelector(".ring");
+    const list = card.querySelector("ul");
+    list.replaceChildren();
+    const total = entries.reduce((sum, [, value]) => sum + value, 0);
+    ring.hidden = !total;
+    if (!total) {
+        const empty = document.createElement("li");
+        empty.textContent = "Недостаточно данных";
+        list.append(empty);
+        return;
+    }
+    let offset = 0;
+    const stops = [];
+    for (const [i, [key, value]] of entries.entries()) {
+        const color = key === "Не указано" ? "#7991ac" : audienceColors[i % audienceColors.length];
+        const next = offset + 100 * value / total;
+        stops.push(color + " " + offset + "% " + next + "%");
+        offset = next;
+        const row = document.createElement("li");
+        row.style.setProperty("--swatch", color);
+        const label = document.createElement("span");
+        label.textContent = key;
+        const share = document.createElement("strong");
+        share.textContent = formatNumber(value) + " %";
+        row.append(label, share);
+        list.append(row);
+    }
+    ring.style.background = "conic-gradient(" + stops.join(",") + ")";
+    const largest = entries.reduce((a, b) => a[1] >= b[1] ? a : b);
+    const center = document.createElement("div");
+    const caption = document.createElement("small");
+    caption.textContent = largest[0];
+    center.append(formatNumber(largest[1]) + " %", caption);
+    ring.replaceChildren(center);
 }
 
 async function loadAudience() {

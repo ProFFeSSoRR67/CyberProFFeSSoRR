@@ -1,0 +1,53 @@
+<section class="dashboard" id="twitch-dashboard">
+    <div class="section-heading">
+        <div class="eyebrow">✦ TWITCH ✦</div>
+        <h2>Статистика трансляций</h2>
+        <p><a href="{{ channel }}" target="_blank" rel="noopener noreferrer">twitch.tv/cyberproffessorr ↗</a></p>
+    </div>
+    <div class="period-filters" role="group" aria-label="Период Twitch">
+        <button class="period active" data-period="30" aria-pressed="true">Последние 30 дней</button>
+        <button class="period" data-period="year" aria-pressed="false">Последний год</button>
+    </div>
+    <p id="twitch-status" role="status">Загрузка статистики Twitch…</p>
+    <div class="stats-grid">
+        {% for key, icon, title, detail in [
+            ('followers', '✦', 'Фолловеры', 'На последнюю дату замера'),
+            ('average', '◈', 'Средний онлайн', 'Зрителей по замерам'),
+            ('peak', '✧', 'Пиковый онлайн', 'Максимум среди замеров'),
+            ('hours', '❖', 'Время в эфире', 'По истории категорий')] %}
+        <article class="stat-card">
+            <div class="stat-icon">{{ icon }}</div>
+            <div class="stat-label">{{ title }}</div>
+            <div class="stat-value" id="tw-{{ key }}">—</div>
+            <div class="stat-detail">{{ detail }}</div>
+        </article>
+        {% endfor %}
+    </div>
+    <div class="chart-panel">
+        <div class="eyebrow">✦ ИСТОРИЯ КАНАЛА ✦</div>
+        <div class="chart-tabs">
+            {% for key, name in [('average','Средний онлайн'), ('peak','Пиковый онлайн'), ('followers','Фолловеры'), ('hours','Часы эфира')] %}
+            <button class="chart-tab{{ ' active' if loop.first }}" data-metric="{{ key }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ name }}</button>
+            {% endfor %}
+        </div>
+        <div class="twitch-plot"><canvas id="twitch-chart"></canvas></div>
+        <p id="twitch-note"></p>
+    </div>
+</section>
+<section class="dashboard audience" id="twitch-details">
+    <div class="eyebrow">✦ TWITCH ✦</div>
+    <h2>Как проходят эфиры</h2>
+    <div class="audience-grid">
+        {% for key, title in [('games', 'Категории'), ('week', 'Дни недели'), ('sizes', 'Средний онлайн')] %}
+        <article class="chart-panel" id="tw-{{ key }}">
+            <h3>{{ title }}</h3>
+            <div class="ring" aria-hidden="true" hidden></div>
+            <ul></ul>
+        </article>
+        {% endfor %}
+    </div>
+    <p>Первые две диаграммы показывают доли времени эфира по категориям и дням начала трансляций (UTC).
+        Третья — долю дней с разным средним числом зрителей.</p>
+    <p>Источник — <a href="https://www.twitchmetrics.net/c/126240385-cyberproffessorr" target="_blank" rel="noopener noreferrer">TwitchMetrics ↗</a>.
+        Публичные замеры могут охватывать не все эфиры. Возраст, пол и страны зрителей в них недоступны.</p>
+</section>

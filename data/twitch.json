@@ -1,0 +1,514 @@
+{
+  "daily": [
+    {
+      "date": "2026-09-28",
+      "peak": 13,
+      "samples": 4,
+      "viewer_sum": 47,
+      "games": {
+        "Genshin Impact": 2400
+      }
+    },
+    {
+      "date": "2026-09-29",
+      "followers": 317,
+      "peak": 10,
+      "samples": 1,
+      "viewer_sum": 10,
+      "games": {
+        "Genshin Impact": 600
+      }
+    },
+    {
+      "date": "2026-09-30",
+      "followers": 317
+    },
+    {
+      "date": "2026-10-01",
+      "peak": 19,
+      "samples": 19,
+      "viewer_sum": 295,
+      "games": {
+        "Genshin Impact": 11400
+      }
+    },
+    {
+      "date": "2026-10-02",
+      "followers": 319
+    },
+    {
+      "date": "2026-10-03",
+      "followers": 319
+    },
+    {
+      "date": "2026-10-04",
+      "followers": 319
+    },
+    {
+      "date": "2026-10-05",
+      "followers": 318,
+      "peak": 10,
+      "samples": 1,
+      "viewer_sum": 10,
+      "games": {
+        "Genshin Impact": 600
+      }
+    },
+    {
+      "date": "2026-10-06",
+      "followers": 320
+    },
+    {
+      "date": "2026-10-07",
+      "followers": 322,
+      "peak": 12,
+      "samples": 10,
+      "viewer_sum": 106,
+      "games": {
+        "Genshin Impact": 6000
+      }
+    },
+    {
+      "date": "2026-10-08",
+      "followers": 323
+    },
+    {
+      "date": "2026-10-09",
+      "followers": 323
+    },
+    {
+      "date": "2026-10-10",
+      "followers": 323
+    },
+    {
+      "date": "2026-10-11",
+      "followers": 324
+    },
+    {
+      "date": "2026-10-12",
+      "followers": 326,
+      "peak": 13,
+      "samples": 5,
+      "viewer_sum": 56,
+      "games": {
+        "Genshin Impact": 3000
+      }
+    },
+    {
+      "date": "2026-10-13",
+      "followers": 328,
+      "peak": 11,
+      "samples": 5,
+      "viewer_sum": 51,
+      "games": {
+        "Genshin Impact": 3000
+      }
+    },
+    {
+      "date": "2026-10-14",
+      "followers": 328,
+      "peak": 11,
+      "samples": 1,
+      "viewer_sum": 11,
+      "games": {
+        "Genshin Impact": 600
+      }
+    },
+    {
+      "date": "2026-10-15",
+      "followers": 329,
+      "peak": 11,
+      "samples": 6,
+      "viewer_sum": 62,
+      "games": {
+        "Genshin Impact": 3600
+      }
+    },
+    {
+      "date": "2026-10-16",
+      "followers": 329
+    },
+    {
+      "date": "2026-10-18",
+      "followers": 331,
+      "peak": 14,
+      "samples": 7,
+      "viewer_sum": 80,
+      "games": {
+        "Genshin Impact": 4200
+      }
+    },
+    {
+      "date": "2026-10-19",
+      "followers": 331
+    },
+    {
+      "date": "2026-10-20",
+      "followers": 332,
+      "peak": 12,
+      "samples": 1,
+      "viewer_sum": 12,
+      "games": {
+        "Genshin Impact": 600
+      }
+    },
+    {
+      "date": "2026-10-21",
+      "followers": 332,
+      "peak": 11,
+      "samples": 1,
+      "viewer_sum": 11,
+      "games": {
+        "Genshin Impact": 600
+      }
+    },
+    {
+      "date": "2026-10-22",
+      "followers": 332
+    },
+    {
+      "date": "2026-10-23",
+      "followers": 331
+    },
+    {
+      "date": "2026-10-24",
+      "followers": 331
+    },
+    {
+      "date": "2026-10-25",
+      "followers": 331
+    },
+    {
+      "date": "2026-10-26",
+      "followers": 331
+    },
+    {
+      "date": "2026-10-27",
+      "followers": 331
+    },
+    {
+      "date": "2026-11-03",
+      "peak": 10,
+      "samples": 1,
+      "viewer_sum": 10,
+      "games": {
+        "Genshin Impact": 600
+      }
+    },
+    {
+      "date": "2026-11-04",
+      "followers": 333,
+      "peak": 10,
+      "samples": 1,
+      "viewer_sum": 10,
+      "games": {
+        "Genshin Impact": 600
+      }
+    },
+    {
+      "date": "2026-11-05",
+      "peak": 11,
+      "samples": 4,
+      "viewer_sum": 41,
+      "games": {
+        "Genshin Impact": 2400
+      }
+    },
+    {
+      "date": "2026-11-06",
+      "followers": 334
+    },
+    {
+      "date": "2026-11-07",
+      "followers": 334
+    },
+    {
+      "date": "2026-11-08",
+      "followers": 334
+    },
+    {
+      "date": "2026-11-09",
+      "followers": 334
+    },
+    {
+      "date": "2026-11-10",
+      "followers": 334,
+      "peak": 10,
+      "samples": 1,
+      "viewer_sum": 10,
+      "games": {
+        "Genshin Impact": 600
+      }
+    },
+    {
+      "date": "2026-11-11",
+      "followers": 335
+    },
+    {
+      "date": "2026-11-12",
+      "followers": 335
+    },
+    {
+      "date": "2026-11-13",
+      "followers": 335
+    },
+    {
+      "date": "2026-11-14",
+      "followers": 335
+    },
+    {
+      "date": "2026-11-15",
+      "followers": 335
+    },
+    {
+      "date": "2026-11-17",
+      "followers": 335,
+      "peak": 10,
+      "samples": 4,
+      "viewer_sum": 40,
+      "games": {
+        "Genshin Impact": 2400
+      }
+    },
+    {
+      "date": "2026-11-18",
+      "followers": 335,
+      "peak": 19,
+      "samples": 16,
+      "viewer_sum": 243,
+      "games": {
+        "Genshin Impact": 9600
+      }
+    },
+    {
+      "date": "2026-11-19",
+      "followers": 336,
+      "peak": 12,
+      "samples": 4,
+      "viewer_sum": 44,
+      "games": {
+        "Genshin Impact": 2400
+      }
+    },
+    {
+      "date": "2026-11-20",
+      "followers": 336
+    },
+    {
+      "date": "2026-11-21",
+      "followers": 336
+    },
+    {
+      "date": "2026-11-22",
+      "followers": 336
+    },
+    {
+      "date": "2026-11-23",
+      "followers": 336
+    },
+    {
+      "date": "2026-11-24",
+      "followers": 336
+    },
+    {
+      "date": "2026-11-25",
+      "followers": 336
+    },
+    {
+      "date": "2026-11-26",
+      "followers": 335
+    },
+    {
+      "date": "2026-12-01",
+      "peak": 14,
+      "samples": 4,
+      "viewer_sum": 45,
+      "games": {
+        "Genshin Impact": 2400
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "followers": 335,
+      "peak": 10,
+      "samples": 1,
+      "viewer_sum": 10,
+      "games": {
+        "Genshin Impact": 600
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "followers": 336,
+      "peak": 15,
+      "samples": 3,
+      "viewer_sum": 37,
+      "games": {
+        "Genshin Impact": 1800
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "followers": 336
+    },
+    {
+      "date": "2026-12-05",
+      "followers": 336
+    },
+    {
+      "date": "2026-12-06",
+      "followers": 336
+    },
+    {
+      "date": "2026-12-07",
+      "followers": 336,
+      "peak": 13,
+      "samples": 7,
+      "viewer_sum": 80,
+      "games": {
+        "Genshin Impact": 4200
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "followers": 337,
+      "peak": 12,
+      "samples": 6,
+      "viewer_sum": 63,
+      "games": {
+        "Genshin Impact": 3600
+      }
+    },
+    {
+      "date": "2026-12-09",
+      "followers": 338
+    },
+    {
+      "date": "2026-12-10",
+      "followers": 338,
+      "peak": 12,
+      "samples": 4,
+      "viewer_sum": 45,
+      "games": {
+        "Genshin Impact": 2400
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "followers": 338
+    },
+    {
+      "date": "2026-12-12",
+      "followers": 338
+    },
+    {
+      "date": "2026-12-13",
+      "followers": 338
+    },
+    {
+      "date": "2026-12-14",
+      "followers": 338,
+      "peak": 10,
+      "samples": 1,
+      "viewer_sum": 10,
+      "games": {
+        "Genshin Impact": 600
+      }
+    },
+    {
+      "date": "2026-12-15",
+      "followers": 339,
+      "peak": 12,
+      "samples": 2,
+      "viewer_sum": 22,
+      "games": {
+        "Genshin Impact": 1200
+      }
+    },
+    {
+      "date": "2026-12-16",
+      "followers": 341
+    },
+    {
+      "date": "2026-12-17",
+      "followers": 341,
+      "peak": 14,
+      "samples": 11,
+      "viewer_sum": 126,
+      "games": {
+        "Genshin Impact": 6600
+      }
+    },
+    {
+      "date": "2026-12-18",
+      "followers": 341
+    },
+    {
+      "date": "2026-12-19",
+      "followers": 341
+    },
+    {
+      "date": "2026-12-20",
+      "followers": 340,
+      "peak": 10,
+      "samples": 2,
+      "viewer_sum": 20,
+      "games": {
+        "Genshin Impact": 1200
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "followers": 340,
+      "peak": 11,
+      "samples": 3,
+      "viewer_sum": 31,
+      "games": {
+        "Genshin Impact": 1800
+      }
+    },
+    {
+      "date": "2026-12-22",
+      "followers": 340,
+      "peak": 11,
+      "samples": 7,
+      "viewer_sum": 73,
+      "games": {
+        "Genshin Impact": 4200
+      }
+    },
+    {
+      "date": "2026-12-23",
+      "followers": 341,
+      "peak": 12,
+      "samples": 9,
+      "viewer_sum": 100,
+      "games": {
+        "Genshin Impact": 5400
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "followers": 343,
+      "peak": 21,
+      "samples": 14,
+      "viewer_sum": 199,
+      "games": {
+        "Genshin Impact": 8400
+      }
+    },
+    {
+      "date": "2026-12-25",
+      "followers": 344
+    },
+    {
+      "date": "2026-12-26",
+      "followers": 343
+    },
+    {
+      "date": "2026-12-27",
+      "followers": 343
+    }
+  ],
+  "updated_at": 1798392544.6545613
+}

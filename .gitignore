@@ -6,3 +6,4 @@ __pycache__/
 .idea
 data/analytics-cache.json
 data/audience-cache.json
+data/twitch-cache.json

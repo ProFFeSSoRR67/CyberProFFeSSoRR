@@ -4,7 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>CyberProFFeSSoRR | Celestial Analytics</title>
+    <title>CyberProFFeSSoRR | {{ 'Twitch' if twitch else 'YouTube' }} Analytics</title>
+    {% set platform = 'Twitch' if twitch else 'YouTube' %}
+    {% set channel = 'https://www.twitch.tv/cyberproffessorr' if twitch else 'https://www.youtube.com/@cyberproffessorr' %}
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/style.css') }}">
@@ -28,10 +30,10 @@
     </nav>
 
     <a class="nav-button"
-       href="https://www.youtube.com/@cyberproffessorr"
+       href="{{ channel }}"
        target="_blank"
        rel="noopener noreferrer">
-        YouTube
+        {{ platform }}
     </a>
 </header>
 
@@ -61,7 +63,14 @@
         </div>
     </section>
 
-    <section class="dashboard" id="analytics">
+    <div class="platform-tabs" id="analytics" role="group" aria-label="Платформа">
+        <a href="/#analytics" {% if not twitch %}aria-current="page"{% endif %}>YouTube</a>
+        <a href="/twitch#analytics" {% if twitch %}aria-current="page"{% endif %}>Twitch</a>
+    </div>
+    {% if twitch %}
+    {% include "twitch.html" %}
+    {% else %}
+    <section class="dashboard">
         <div class="section-heading">
             <div class="eyebrow">✦ ОБЗОР КАНАЛА ✦</div>
             <h2>Летопись достижений</h2>
@@ -207,6 +216,7 @@
             для которых YouTube не раскрыл страну.</p>
     </section>
 
+    {% endif %}
     <section class="partners" id="partners">
         <div class="eyebrow">
             ✦ ПАРТНЁРСТВО ✦
@@ -221,10 +231,10 @@
         </p>
 
         <a class="gold-button"
-           href="https://www.youtube.com/@cyberproffessorr"
+           href="{{ channel }}"
            target="_blank"
            rel="noopener noreferrer">
-            Посетить YouTube-канал
+            Посетить {{ platform }}-канал
         </a>
     </section>
 </main>
@@ -252,6 +262,7 @@
 </footer>
 
 <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% if twitch %}<script src="{{ url_for('static', filename='js/twitch.js') }}"></script>{% endif %}
 
 </body>
 </html>

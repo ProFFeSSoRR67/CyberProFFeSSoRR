@@ -10,6 +10,7 @@ from google.auth.exceptions import GoogleAuthError
 
 from analytics import TOKEN_FILE
 from audience import get_audience
+from twitch_stats import get_twitch
 from export_analytics import CACHE_FILE, OUTPUT_FILE, fetch_analytics, save_report, summarize
 
 load_dotenv()
@@ -71,7 +72,20 @@ def get_youtube_stats():
 
 @app.route("/")
 def home():
-    return render_template("index.html")
+    return render_template("index.html", twitch=False)
+
+
+@app.route("/twitch")
+def twitch_page():
+    return render_template("index.html", twitch=True)
+
+
+@app.route("/api/twitch")
+def api_twitch():
+    report = get_twitch()
+    if not report:
+        return jsonify(error="Статистика Twitch временно недоступна"), 503
+    return jsonify(report)
 
 
 @app.route("/api/stats")
