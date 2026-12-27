@@ -1,429 +1,13 @@
 {
-  "period_start": "2025-11-03",
-  "period_end": "2026-11-02",
-  "last_data_date": "2026-10-31",
-  "views_28": 13725,
-  "watch_hours_28": 159.5,
-  "subscribers_gained_28": 23,
-  "subscribers_lost_28": 9,
-  "subscribers_net_28": 14,
+  "period_start": "2025-12-25",
+  "period_end": "2026-12-24",
+  "last_data_date": "2026-12-24",
+  "views_30": 22751,
+  "watch_hours_30": 156.6,
+  "subscribers_gained_30": 29,
+  "subscribers_lost_30": 11,
+  "subscribers_net_30": 18,
   "daily": [
-    {
-      "date": "2025-11-03",
-      "views": 0,
-      "minutes": 0.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "subscribers_net": 0
-    },
-    {
-      "date": "2025-11-04",
-      "views": 0,
-      "minutes": 0.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "subscribers_net": 0
-    },
-    {
-      "date": "2025-11-05",
-      "views": 0,
-      "minutes": 0.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "subscribers_net": 0
-    },
-    {
-      "date": "2025-11-06",
-      "views": 0,
-      "minutes": 0.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "subscribers_net": 0
-    },
-    {
-      "date": "2025-11-07",
-      "views": 0,
-      "minutes": 0.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "subscribers_net": 0
-    },
-    {
-      "date": "2025-11-08",
-      "views": 0,
-      "minutes": 0.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "subscribers_net": 0
-    },
-    {
-      "date": "2025-11-09",
-      "views": 0,
-      "minutes": 0.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "subscribers_net": 0
-    },
-    {
-      "date": "2025-11-10",
-      "views": 0,
-      "minutes": 0.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "subscribers_net": 0
-    },
-    {
-      "date": "2025-11-11",
-      "views": 0,
-      "minutes": 0.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "subscribers_net": 0
-    },
-    {
-      "date": "2025-11-12",
-      "views": 0,
-      "minutes": 0.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "subscribers_net": 0
-    },
-    {
-      "date": "2025-11-13",
-      "views": 0,
-      "minutes": 0.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "subscribers_net": 0
-    },
-    {
-      "date": "2025-11-14",
-      "views": 0,
-      "minutes": 0.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "subscribers_net": 0
-    },
-    {
-      "date": "2025-11-15",
-      "views": 0,
-      "minutes": 0.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "subscribers_net": 0
-    },
-    {
-      "date": "2025-11-16",
-      "views": 0,
-      "minutes": 0.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "subscribers_net": 0
-    },
-    {
-      "date": "2025-11-17",
-      "views": 0,
-      "minutes": 0.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "subscribers_net": 0
-    },
-    {
-      "date": "2025-11-18",
-      "views": 0,
-      "minutes": 0.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "subscribers_net": 0
-    },
-    {
-      "date": "2025-11-19",
-      "views": 0,
-      "minutes": 0.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "subscribers_net": 0
-    },
-    {
-      "date": "2025-11-20",
-      "views": 0,
-      "minutes": 0.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "subscribers_net": 0
-    },
-    {
-      "date": "2025-11-21",
-      "views": 0,
-      "minutes": 0.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "subscribers_net": 0
-    },
-    {
-      "date": "2025-11-22",
-      "views": 0,
-      "minutes": 0.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "subscribers_net": 0
-    },
-    {
-      "date": "2025-11-23",
-      "views": 0,
-      "minutes": 0.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "subscribers_net": 0
-    },
-    {
-      "date": "2025-11-24",
-      "views": 0,
-      "minutes": 0.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "subscribers_net": 0
-    },
-    {
-      "date": "2025-11-25",
-      "views": 0,
-      "minutes": 0.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "subscribers_net": 0
-    },
-    {
-      "date": "2025-11-26",
-      "views": 0,
-      "minutes": 0.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "subscribers_net": 0
-    },
-    {
-      "date": "2025-11-27",
-      "views": 0,
-      "minutes": 0.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "subscribers_net": 0
-    },
-    {
-      "date": "2025-11-28",
-      "views": 0,
-      "minutes": 0.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "subscribers_net": 0
-    },
-    {
-      "date": "2025-11-29",
-      "views": 0,
-      "minutes": 0.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "subscribers_net": 0
-    },
-    {
-      "date": "2025-11-30",
-      "views": 0,
-      "minutes": 0.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "subscribers_net": 0
-    },
-    {
-      "date": "2025-12-01",
-      "views": 0,
-      "minutes": 0.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "subscribers_net": 0
-    },
-    {
-      "date": "2025-12-02",
-      "views": 0,
-      "minutes": 0.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "subscribers_net": 0
-    },
-    {
-      "date": "2025-12-03",
-      "views": 0,
-      "minutes": 0.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "subscribers_net": 0
-    },
-    {
-      "date": "2025-12-04",
-      "views": 0,
-      "minutes": 0.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "subscribers_net": 0
-    },
-    {
-      "date": "2025-12-05",
-      "views": 0,
-      "minutes": 0.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "subscribers_net": 0
-    },
-    {
-      "date": "2025-12-06",
-      "views": 0,
-      "minutes": 0.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "subscribers_net": 0
-    },
-    {
-      "date": "2025-12-07",
-      "views": 0,
-      "minutes": 0.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "subscribers_net": 0
-    },
-    {
-      "date": "2025-12-08",
-      "views": 0,
-      "minutes": 0.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "subscribers_net": 0
-    },
-    {
-      "date": "2025-12-09",
-      "views": 0,
-      "minutes": 0.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "subscribers_net": 0
-    },
-    {
-      "date": "2025-12-10",
-      "views": 0,
-      "minutes": 0.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "subscribers_net": 0
-    },
-    {
-      "date": "2025-12-11",
-      "views": 0,
-      "minutes": 0.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "subscribers_net": 0
-    },
-    {
-      "date": "2025-12-12",
-      "views": 0,
-      "minutes": 0.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "subscribers_net": 0
-    },
-    {
-      "date": "2025-12-13",
-      "views": 0,
-      "minutes": 0.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "subscribers_net": 0
-    },
-    {
-      "date": "2025-12-14",
-      "views": 0,
-      "minutes": 0.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "subscribers_net": 0
-    },
-    {
-      "date": "2025-12-15",
-      "views": 0,
-      "minutes": 0.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "subscribers_net": 0
-    },
-    {
-      "date": "2025-12-16",
-      "views": 0,
-      "minutes": 0.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "subscribers_net": 0
-    },
-    {
-      "date": "2025-12-17",
-      "views": 0,
-      "minutes": 0.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "subscribers_net": 0
-    },
-    {
-      "date": "2025-12-18",
-      "views": 0,
-      "minutes": 0.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "subscribers_net": 0
-    },
-    {
-      "date": "2025-12-19",
-      "views": 0,
-      "minutes": 0.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "subscribers_net": 0
-    },
-    {
-      "date": "2025-12-20",
-      "views": 0,
-      "minutes": 0.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "subscribers_net": 0
-    },
-    {
-      "date": "2025-12-21",
-      "views": 0,
-      "minutes": 0.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "subscribers_net": 0
-    },
-    {
-      "date": "2025-12-22",
-      "views": 0,
-      "minutes": 0.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "subscribers_net": 0
-    },
-    {
-      "date": "2025-12-23",
-      "views": 0,
-      "minutes": 0.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "subscribers_net": 0
-    },
-    {
-      "date": "2025-12-24",
-      "views": 0,
-      "minutes": 0.0,
-      "subscribers_gained": 0,
-      "subscribers_lost": 0,
-      "subscribers_net": 0
-    },
     {
       "date": "2025-12-25",
       "views": 0,
@@ -2642,8 +2226,8 @@
     },
     {
       "date": "2026-09-28",
-      "views": 523,
-      "minutes": 1475.0,
+      "views": 496,
+      "minutes": 1401.0,
       "subscribers_gained": 0,
       "subscribers_lost": 0,
       "subscribers_net": 0
@@ -2666,7 +2250,7 @@
     },
     {
       "date": "2026-10-01",
-      "views": 1002,
+      "views": 1001,
       "minutes": 1088.0,
       "subscribers_gained": 4,
       "subscribers_lost": 0,
@@ -2690,16 +2274,16 @@
     },
     {
       "date": "2026-10-04",
-      "views": 429,
-      "minutes": 598.0,
+      "views": 421,
+      "minutes": 480.0,
       "subscribers_gained": 1,
       "subscribers_lost": 0,
       "subscribers_net": 1
     },
     {
       "date": "2026-10-05",
-      "views": 561,
-      "minutes": 590.0,
+      "views": 556,
+      "minutes": 527.0,
       "subscribers_gained": 1,
       "subscribers_lost": 0,
       "subscribers_net": 1
@@ -2810,7 +2394,7 @@
     },
     {
       "date": "2026-10-19",
-      "views": 890,
+      "views": 886,
       "minutes": 565.0,
       "subscribers_gained": 2,
       "subscribers_lost": 2,
@@ -2890,8 +2474,8 @@
     },
     {
       "date": "2026-10-29",
-      "views": 1145,
-      "minutes": 685.0,
+      "views": 1132,
+      "minutes": 551.0,
       "subscribers_gained": 0,
       "subscribers_lost": 0,
       "subscribers_net": 0
@@ -2911,6 +2495,439 @@
       "subscribers_gained": 0,
       "subscribers_lost": 0,
       "subscribers_net": 0
+    },
+    {
+      "date": "2026-11-01",
+      "views": 1225,
+      "minutes": 601.0,
+      "subscribers_gained": 2,
+      "subscribers_lost": 1,
+      "subscribers_net": 1
+    },
+    {
+      "date": "2026-11-02",
+      "views": 940,
+      "minutes": 644.0,
+      "subscribers_gained": 5,
+      "subscribers_lost": 1,
+      "subscribers_net": 4
+    },
+    {
+      "date": "2026-11-03",
+      "views": 794,
+      "minutes": 445.0,
+      "subscribers_gained": 2,
+      "subscribers_lost": 1,
+      "subscribers_net": 1
+    },
+    {
+      "date": "2026-11-04",
+      "views": 3866,
+      "minutes": 697.0,
+      "subscribers_gained": 1,
+      "subscribers_lost": 0,
+      "subscribers_net": 1
+    },
+    {
+      "date": "2026-11-05",
+      "views": 1441,
+      "minutes": 668.0,
+      "subscribers_gained": 2,
+      "subscribers_lost": 0,
+      "subscribers_net": 2
+    },
+    {
+      "date": "2026-11-06",
+      "views": 109,
+      "minutes": 27.0,
+      "subscribers_gained": 0,
+      "subscribers_lost": 0,
+      "subscribers_net": 0
+    },
+    {
+      "date": "2026-11-07",
+      "views": 84,
+      "minutes": 18.0,
+      "subscribers_gained": 0,
+      "subscribers_lost": 0,
+      "subscribers_net": 0
+    },
+    {
+      "date": "2026-11-08",
+      "views": 818,
+      "minutes": 304.0,
+      "subscribers_gained": 1,
+      "subscribers_lost": 0,
+      "subscribers_net": 1
+    },
+    {
+      "date": "2026-11-09",
+      "views": 965,
+      "minutes": 541.0,
+      "subscribers_gained": 2,
+      "subscribers_lost": 0,
+      "subscribers_net": 2
+    },
+    {
+      "date": "2026-11-10",
+      "views": 1089,
+      "minutes": 135.0,
+      "subscribers_gained": 2,
+      "subscribers_lost": 0,
+      "subscribers_net": 2
+    },
+    {
+      "date": "2026-11-11",
+      "views": 486,
+      "minutes": 742.0,
+      "subscribers_gained": 0,
+      "subscribers_lost": 0,
+      "subscribers_net": 0
+    },
+    {
+      "date": "2026-11-12",
+      "views": 670,
+      "minutes": 313.0,
+      "subscribers_gained": 0,
+      "subscribers_lost": 0,
+      "subscribers_net": 0
+    },
+    {
+      "date": "2026-11-13",
+      "views": 20,
+      "minutes": 13.0,
+      "subscribers_gained": 0,
+      "subscribers_lost": 0,
+      "subscribers_net": 0
+    },
+    {
+      "date": "2026-11-14",
+      "views": 25,
+      "minutes": 11.0,
+      "subscribers_gained": 0,
+      "subscribers_lost": 0,
+      "subscribers_net": 0
+    },
+    {
+      "date": "2026-11-15",
+      "views": 374,
+      "minutes": 91.0,
+      "subscribers_gained": 2,
+      "subscribers_lost": 0,
+      "subscribers_net": 2
+    },
+    {
+      "date": "2026-11-16",
+      "views": 374,
+      "minutes": 939.0,
+      "subscribers_gained": 0,
+      "subscribers_lost": 0,
+      "subscribers_net": 0
+    },
+    {
+      "date": "2026-11-17",
+      "views": 774,
+      "minutes": 669.0,
+      "subscribers_gained": 0,
+      "subscribers_lost": 1,
+      "subscribers_net": -1
+    },
+    {
+      "date": "2026-11-18",
+      "views": 798,
+      "minutes": 550.0,
+      "subscribers_gained": 0,
+      "subscribers_lost": 0,
+      "subscribers_net": 0
+    },
+    {
+      "date": "2026-11-19",
+      "views": 1106,
+      "minutes": 225.0,
+      "subscribers_gained": 0,
+      "subscribers_lost": 0,
+      "subscribers_net": 0
+    },
+    {
+      "date": "2026-11-20",
+      "views": 23,
+      "minutes": 236.0,
+      "subscribers_gained": 0,
+      "subscribers_lost": 0,
+      "subscribers_net": 0
+    },
+    {
+      "date": "2026-11-21",
+      "views": 16,
+      "minutes": 4.0,
+      "subscribers_gained": 0,
+      "subscribers_lost": 0,
+      "subscribers_net": 0
+    },
+    {
+      "date": "2026-11-22",
+      "views": 11,
+      "minutes": 65.0,
+      "subscribers_gained": 0,
+      "subscribers_lost": 0,
+      "subscribers_net": 0
+    },
+    {
+      "date": "2026-11-23",
+      "views": 409,
+      "minutes": 138.0,
+      "subscribers_gained": 1,
+      "subscribers_lost": 0,
+      "subscribers_net": 1
+    },
+    {
+      "date": "2026-11-24",
+      "views": 844,
+      "minutes": 794.0,
+      "subscribers_gained": 1,
+      "subscribers_lost": 0,
+      "subscribers_net": 1
+    },
+    {
+      "date": "2026-11-25",
+      "views": 939,
+      "minutes": 743.0,
+      "subscribers_gained": 0,
+      "subscribers_lost": 0,
+      "subscribers_net": 0
+    },
+    {
+      "date": "2026-11-26",
+      "views": 900,
+      "minutes": 400.0,
+      "subscribers_gained": 1,
+      "subscribers_lost": 0,
+      "subscribers_net": 1
+    },
+    {
+      "date": "2026-11-27",
+      "views": 13,
+      "minutes": 13.0,
+      "subscribers_gained": 0,
+      "subscribers_lost": 1,
+      "subscribers_net": -1
+    },
+    {
+      "date": "2026-11-28",
+      "views": 22,
+      "minutes": 4.0,
+      "subscribers_gained": 0,
+      "subscribers_lost": 0,
+      "subscribers_net": 0
+    },
+    {
+      "date": "2026-11-29",
+      "views": 1008,
+      "minutes": 380.0,
+      "subscribers_gained": 1,
+      "subscribers_lost": 0,
+      "subscribers_net": 1
+    },
+    {
+      "date": "2026-11-30",
+      "views": 1044,
+      "minutes": 165.0,
+      "subscribers_gained": 3,
+      "subscribers_lost": 3,
+      "subscribers_net": 0
+    },
+    {
+      "date": "2026-12-01",
+      "views": 1115,
+      "minutes": 379.0,
+      "subscribers_gained": 1,
+      "subscribers_lost": 0,
+      "subscribers_net": 1
+    },
+    {
+      "date": "2026-12-02",
+      "views": 666,
+      "minutes": 418.0,
+      "subscribers_gained": 0,
+      "subscribers_lost": 0,
+      "subscribers_net": 0
+    },
+    {
+      "date": "2026-12-03",
+      "views": 1162,
+      "minutes": 105.0,
+      "subscribers_gained": 0,
+      "subscribers_lost": 1,
+      "subscribers_net": -1
+    },
+    {
+      "date": "2026-12-04",
+      "views": 18,
+      "minutes": 0.0,
+      "subscribers_gained": 0,
+      "subscribers_lost": 2,
+      "subscribers_net": -2
+    },
+    {
+      "date": "2026-12-05",
+      "views": 8,
+      "minutes": 8.0,
+      "subscribers_gained": 0,
+      "subscribers_lost": 0,
+      "subscribers_net": 0
+    },
+    {
+      "date": "2026-12-06",
+      "views": 5,
+      "minutes": 1.0,
+      "subscribers_gained": 0,
+      "subscribers_lost": 0,
+      "subscribers_net": 0
+    },
+    {
+      "date": "2026-12-07",
+      "views": 820,
+      "minutes": 129.0,
+      "subscribers_gained": 1,
+      "subscribers_lost": 0,
+      "subscribers_net": 1
+    },
+    {
+      "date": "2026-12-08",
+      "views": 1040,
+      "minutes": 253.0,
+      "subscribers_gained": 3,
+      "subscribers_lost": 0,
+      "subscribers_net": 3
+    },
+    {
+      "date": "2026-12-09",
+      "views": 993,
+      "minutes": 273.0,
+      "subscribers_gained": 1,
+      "subscribers_lost": 0,
+      "subscribers_net": 1
+    },
+    {
+      "date": "2026-12-10",
+      "views": 1213,
+      "minutes": 118.0,
+      "subscribers_gained": 1,
+      "subscribers_lost": 2,
+      "subscribers_net": -1
+    },
+    {
+      "date": "2026-12-11",
+      "views": 32,
+      "minutes": 7.0,
+      "subscribers_gained": 0,
+      "subscribers_lost": 0,
+      "subscribers_net": 0
+    },
+    {
+      "date": "2026-12-12",
+      "views": 21,
+      "minutes": 4.0,
+      "subscribers_gained": 0,
+      "subscribers_lost": 0,
+      "subscribers_net": 0
+    },
+    {
+      "date": "2026-12-13",
+      "views": 10,
+      "minutes": 0.0,
+      "subscribers_gained": 0,
+      "subscribers_lost": 0,
+      "subscribers_net": 0
+    },
+    {
+      "date": "2026-12-14",
+      "views": 645,
+      "minutes": 82.0,
+      "subscribers_gained": 1,
+      "subscribers_lost": 0,
+      "subscribers_net": 1
+    },
+    {
+      "date": "2026-12-15",
+      "views": 1285,
+      "minutes": 200.0,
+      "subscribers_gained": 1,
+      "subscribers_lost": 0,
+      "subscribers_net": 1
+    },
+    {
+      "date": "2026-12-16",
+      "views": 1259,
+      "minutes": 366.0,
+      "subscribers_gained": 1,
+      "subscribers_lost": 0,
+      "subscribers_net": 1
+    },
+    {
+      "date": "2026-12-17",
+      "views": 924,
+      "minutes": 542.0,
+      "subscribers_gained": 0,
+      "subscribers_lost": 0,
+      "subscribers_net": 0
+    },
+    {
+      "date": "2026-12-18",
+      "views": 308,
+      "minutes": 906.0,
+      "subscribers_gained": 0,
+      "subscribers_lost": 0,
+      "subscribers_net": 0
+    },
+    {
+      "date": "2026-12-19",
+      "views": 201,
+      "minutes": 75.0,
+      "subscribers_gained": 0,
+      "subscribers_lost": 0,
+      "subscribers_net": 0
+    },
+    {
+      "date": "2026-12-20",
+      "views": 1262,
+      "minutes": 660.0,
+      "subscribers_gained": 2,
+      "subscribers_lost": 0,
+      "subscribers_net": 2
+    },
+    {
+      "date": "2026-12-21",
+      "views": 1224,
+      "minutes": 929.0,
+      "subscribers_gained": 2,
+      "subscribers_lost": 0,
+      "subscribers_net": 2
+    },
+    {
+      "date": "2026-12-22",
+      "views": 1530,
+      "minutes": 883.0,
+      "subscribers_gained": 3,
+      "subscribers_lost": 1,
+      "subscribers_net": 2
+    },
+    {
+      "date": "2026-12-23",
+      "views": 931,
+      "minutes": 522.0,
+      "subscribers_gained": 4,
+      "subscribers_lost": 0,
+      "subscribers_net": 4
+    },
+    {
+      "date": "2026-12-24",
+      "views": 2153,
+      "minutes": 830.0,
+      "subscribers_gained": 3,
+      "subscribers_lost": 1,
+      "subscribers_net": 2
     }
-  ]
+  ],
+  "updated_at": 1798391390.1557972
 }
